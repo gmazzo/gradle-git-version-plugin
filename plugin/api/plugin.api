@@ -80,6 +80,7 @@ public abstract class io/github/gmazzo/gitversion/GitVersionValueSource : org/gr
 	public static synthetic fun closestTag$default (Lio/github/gmazzo/gitversion/GitVersionValueSource;Ljava/lang/String;ZILjava/lang/Object;)Ljava/lang/String;
 	public final fun command ([Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Ljava/lang/String;
 	public static synthetic fun command$default (Lio/github/gmazzo/gitversion/GitVersionValueSource;[Ljava/lang/String;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Ljava/lang/String;
+	public final fun commitsCount ()I
 	public final fun exactTag (Ljava/lang/String;)Ljava/lang/String;
 	public static synthetic fun exactTag$default (Lio/github/gmazzo/gitversion/GitVersionValueSource;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
 	public final fun getCandidate ()Ljava/lang/String;

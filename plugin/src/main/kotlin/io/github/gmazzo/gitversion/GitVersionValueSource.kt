@@ -65,6 +65,9 @@ public abstract class GitVersionValueSource @Inject constructor(
     public fun tagsCount(tagPrefix: String = prefix): Int =
         command("git", "tag", "--merged", "HEAD", "$tagPrefix*")?.lines().orEmpty().count()
 
+    public fun commitsCount(): Int =
+        command("git", "rev-list", "--count", "HEAD")?.toInt() ?: 0
+
     public fun command(vararg args: String, onError: (String) -> Unit = {}): String? {
         val stdout = ByteArrayOutputStream()
         val stderr = ByteArrayOutputStream()

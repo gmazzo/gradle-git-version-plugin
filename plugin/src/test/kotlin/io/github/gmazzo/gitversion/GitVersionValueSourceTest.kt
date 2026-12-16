@@ -130,4 +130,17 @@ class GitVersionValueSourceTest {
         arrayOf<Any>("bar-", 3),
     )
 
+    @Test
+    fun `commits count is the expected`() = with(project) {
+        val source = providers.of(GitVersionValueSource::class) {
+            parameters.gitRoot.set(tempDir)
+            parameters.forceSnapshot.set(false)
+            parameters.initialVersion.set("0.1.0-initial-SNAPSHOT")
+            parameters.versionModifier.set("")
+            parameters.versionProducer.set { commitsCount().toString() }
+        }
+
+        assertEquals(8, source.get().toInt())
+    }
+
 }
